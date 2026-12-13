@@ -153,6 +153,8 @@ svg {
   letter-spacing: -0.01em;
   color: var(--text);
   padding: 4px 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -163,6 +165,7 @@ svg {
   color: #fff;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 [data-theme="dark"] .brand-mark {
@@ -1195,15 +1198,30 @@ svg {
   }
 }
 
-@media (max-width: 600px) {
+/* Mobile Bottom TabBar (hidden on desktop) */
+.mobile-tabbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
   .topbar-inner {
-    padding: 0 12px;
+    padding: 0 14px;
+    height: 54px;
   }
   .brand-sub {
     display: none;
   }
-  .nav-btn span.nav-text {
+  .topbar .nav-links {
     display: none;
+  }
+  .container {
+    padding: 20px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  .container-narrow {
+    padding: 16px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  .hero-title {
+    font-size: 1.42rem;
   }
   .subject-grid {
     grid-template-columns: 1fr;
@@ -1213,5 +1231,61 @@ svg {
   }
   .shortcut-hint {
     display: none;
+  }
+  .mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 8px;
+  }
+  .mobile-tab svg {
+    width: 19px;
+    height: 19px;
+  }
+  .mobile-tab.active {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .mobile-tab-badge {
+    position: absolute;
+    top: 1px;
+    right: calc(50% - 22px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 99px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    background: var(--err);
+    color: #fff;
+  }
+  .mobile-tab-badge.warn {
+    background: var(--warn);
+  }
+  .toast {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
 }

@@ -939,6 +939,32 @@ function renderSyncModal() {
   `;
 }
 
+function renderMobileTabbar() {
+  const stats = getGlobalStats();
+  return `
+    <nav class="mobile-tabbar" aria-label="底部导航">
+      <button class="mobile-tab ${ui.view === 'home' || ui.view === 'practice' ? 'active' : ''}" data-nav="home">
+        ${icons.book}
+        <span>题库</span>
+      </button>
+      <button class="mobile-tab ${ui.view === 'exam' ? 'active' : ''}" data-nav="exam">
+        ${icons.shuffle}
+        <span>组卷</span>
+      </button>
+      <button class="mobile-tab ${ui.view === 'wrong' ? 'active' : ''}" data-nav="wrong">
+        ${icons.alert}
+        <span>错题</span>
+        ${stats.wrongCount ? `<span class="mobile-tab-badge">${stats.wrongCount > 99 ? '99+' : stats.wrongCount}</span>` : ''}
+      </button>
+      <button class="mobile-tab ${ui.view === 'favorites' ? 'active' : ''}" data-nav="favorites">
+        ${icons.star}
+        <span>收藏</span>
+        ${stats.favCount ? `<span class="mobile-tab-badge warn">${stats.favCount > 99 ? '99+' : stats.favCount}</span>` : ''}
+      </button>
+    </nav>
+  `;
+}
+
 async function render() {
   let body = '';
   if (ui.view === 'home') body = renderHome();
@@ -947,7 +973,7 @@ async function render() {
   else if (ui.view === 'wrong') body = await renderCollection('wrong');
   else if (ui.view === 'favorites') body = await renderCollection('favorites');
 
-  root.innerHTML = renderTopbar() + body + renderSyncModal();
+  root.innerHTML = renderTopbar() + body + renderMobileTabbar() + renderSyncModal();
   bindDynamicInputs();
 }
 
