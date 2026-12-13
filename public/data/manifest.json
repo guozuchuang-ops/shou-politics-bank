@@ -1,0 +1,124 @@
+{
+  "version": "2026-12-11T18:08:48Z",
+  "updated": "2026-12-11T18:08:48Z",
+  "totalQuestions": 6044,
+  "subjects": [
+    {
+      "code": "Marx",
+      "shortName": "马原",
+      "fullName": "马克思主义基本原理",
+      "total": 557,
+      "highFreqCount": 84,
+      "types": {
+        "singleChoice": 269,
+        "multipleChoice": 90,
+        "rightWrong": 91,
+        "fillingBlank": 107
+      }
+    },
+    {
+      "code": "CMH",
+      "shortName": "近代史",
+      "fullName": "中国近现代史纲要",
+      "total": 1158,
+      "highFreqCount": 175,
+      "types": {
+        "singleChoice": 583,
+        "multipleChoice": 225,
+        "rightWrong": 288,
+        "fillingBlank": 62
+      }
+    },
+    {
+      "code": "Political",
+      "shortName": "思政",
+      "fullName": "思想道德与法治",
+      "total": 703,
+      "highFreqCount": 107,
+      "types": {
+        "singleChoice": 265,
+        "multipleChoice": 208,
+        "rightWrong": 205,
+        "fillingBlank": 25
+      }
+    },
+    {
+      "code": "MaoIntro",
+      "shortName": "毛概",
+      "fullName": "毛泽东思想和中国特色社会主义理论体系概论",
+      "total": 913,
+      "highFreqCount": 138,
+      "types": {
+        "singleChoice": 389,
+        "multipleChoice": 246,
+        "rightWrong": 244,
+        "fillingBlank": 34
+      }
+    },
+    {
+      "code": "XiIntro",
+      "shortName": "习概",
+      "fullName": "习近平新时代中国特色社会主义思想概论",
+      "total": 505,
+      "highFreqCount": 76,
+      "types": {
+        "singleChoice": 171,
+        "multipleChoice": 147,
+        "rightWrong": 155,
+        "fillingBlank": 32
+      }
+    },
+    {
+      "code": "SDH",
+      "shortName": "社主史",
+      "fullName": "社会主义发展史",
+      "total": 536,
+      "highFreqCount": 82,
+      "types": {
+        "singleChoice": 253,
+        "multipleChoice": 93,
+        "rightWrong": 91,
+        "fillingBlank": 99
+      }
+    },
+    {
+      "code": "NCH",
+      "shortName": "新中国史",
+      "fullName": "中华人民共和国史",
+      "total": 518,
+      "highFreqCount": 78,
+      "types": {
+        "singleChoice": 248,
+        "multipleChoice": 85,
+        "rightWrong": 101,
+        "fillingBlank": 84
+      }
+    },
+    {
+      "code": "CCPH",
+      "shortName": "党史",
+      "fullName": "中国共产党简史",
+      "total": 534,
+      "highFreqCount": 81,
+      "types": {
+        "singleChoice": 251,
+        "multipleChoice": 90,
+        "rightWrong": 108,
+        "fillingBlank": 85
+      }
+    },
+    {
+      "code": "ORH",
+      "shortName": "改开史",
+      "fullName": "改革开放史",
+      "total": 620,
+      "highFreqCount": 95,
+      "types": {
+        "singleChoice": 245,
+        "multipleChoice": 132,
+        "rightWrong": 135,
+        "fillingBlank": 108
+      }
+    }
+  ]
+}

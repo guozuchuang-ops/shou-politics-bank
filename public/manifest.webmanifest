@@ -1,0 +1,17 @@
+{
+  "name": "海大思政题库 · 极速版",
+  "short_name": "海大思政",
+  "description": "上海海洋大学 9 科思政复习题库，支持背题看答案、刷题自测、自由组卷、错题本与同步码备份。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1B4965",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
