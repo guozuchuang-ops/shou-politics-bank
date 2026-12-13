@@ -3,8 +3,12 @@ name: Sync Question Bank & Deploy Pages
 on:
   push:
     branches: [main]
-  # On-demand manual sync before final exams (Click "Run workflow" in GitHub Actions)
   workflow_dispatch:
+    inputs:
+      sync_upstream:
+        description: '从原站同步最新题库（期末更新时勾选）'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -27,10 +31,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check and sync upstream question bank
+      - name: Check and sync upstream question bank (manual only)
+        if: github.event_name == 'workflow_dispatch' && inputs.sync_upstream
+        continue-on-error: true
         run: node scripts/sync-data.mjs
 
       - name: Commit updated question bank if changed
+        if: github.event_name == 'workflow_dispatch' && inputs.sync_upstream
         run: |
           if [ -n "$(git status --porcelain public/data)" ]; then
             git config user.name "github-actions[bot]"
